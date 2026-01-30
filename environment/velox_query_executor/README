@@ -1,0 +1,30 @@
+## Dataset Structure
+- `cpu_n`: Number of CPU cores used (number of drivers).
+- `total_ram`: Memory limit read from `memory.max` (bytes).
+- `avail_ram`: Available memory before the run = `total_ram − memory.current` (bytes).
+- `join_algorithm`: Join operator type (`HashJoin`, `MergeJoin`, `NestedLoopJoin`, or `Unknown`).
+- `join_type`: Join semantics (`INNER`, `LEFT`, `RIGHT`, `FULL`, `LEFTSEMI`, `LEFTPROJ`, `RIGHTSEMI`, `RIGHTPROJ`, `ANTI`).
+- `extra_filters`: `1` if the join has an additional filter (`AbstractJoinNode::filter() != nullptr`), else `0`.
+- `output_schema`: Column types in the join’s output.
+
+- `parent_ops`: Name of the parent node (or a single space if none).
+- `left_ops`: Compressed chain of operators from the left child up to the next branching/join (e.g., `TableScan, Filter`).
+- `right_ops`: Same for the right child.
+
+- `cpu_time`: Aggregated CPU time of the node’s operators (`cpuWallTiming.cpuNanos`, ns).
+- `wall_time`: Aggregated wall-clock time (`cpuWallTiming.wallNanos`, ns).
+- `blocked_time`: Aggregated blocked wall time (`blockedWallNanos`, ns).
+
+- `left_output_rows`: Output rows produced by the left child (`PlanNodeStats.outputRows`).
+- `left_output_data`: Output bytes from the left child (`PlanNodeStats.outputBytes`).
+- `left_input_rows`: Input rows to the last operator along the left path (`PlanNodeStats.inputRows`).
+- `left_input_data`: Input bytes to the last operator along the left path (`PlanNodeStats.inputBytes`).
+
+- `right_output_rows`: Output rows from the right child.
+- `right_output_data`: Output bytes from the right child.
+- `right_input_rows`: Input rows to the last operator along the right path.
+- `right_input_data`: Input bytes to the last operator along the right path.
+
+- `output_join_rows`: Output rows produced by the join node itself (`PlanNodeStats.outputRows`).
+- `depth`: Depth of the node within the plan tree (computed via parent/children traversal).
+- `whole_query_output_rows`: Total rows emitted by the query’s consumer for that run.
